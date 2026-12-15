@@ -1,0 +1,4 @@
+# Testes. Versões testadas: pytest 9.2.0, python-sat 1.9.dev27 (Minisat 2.2).
+-r requirements.txt
+pytest>=7.0          # pytest.ini usa a opção `pythonpath` (pytest >= 7)
+python-sat>=0.1.8.dev0  # SAT solver independente para validar a KB

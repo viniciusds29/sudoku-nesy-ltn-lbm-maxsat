@@ -1,0 +1,8 @@
+scope,both_solved,only_ltn,only_lbm,both_failed,n_pairs
+all,84,6,0,0,90
+easy,30,0,0,0,30
+medium,30,0,0,0,30
+hard,24,6,0,0,30
+seed=0,28,2,0,0,30
+seed=1,28,2,0,0,30
+seed=2,28,2,0,0,30

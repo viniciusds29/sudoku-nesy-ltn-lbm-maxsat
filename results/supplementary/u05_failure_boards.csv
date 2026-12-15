@@ -1,0 +1,8 @@
+method,heuristic,seed,status,repair_status,clues_preserved,active_board,final_board
+ltn+maxsat,degree,0,failed_after_repair,no_progress,4,0010000300022000,3214142341422431
+ltn+maxsat,random,0,failed_after_repair,no_progress,4,0010000300022000,3214142341422431
+ltn+maxsat,greedy,0,failed_after_repair,no_progress,4,0010000300022000,3214142341422431
+ltn+maxsat,degree,1,failed_after_repair,no_progress,4,0010000300022000,3214142341422431
+ltn+maxsat,greedy,1,failed_after_repair,no_progress,4,0010000300022000,3214142341422431
+ltn+maxsat,degree,2,failed_after_repair,no_progress,4,0010000300022000,3214142341422431
+ltn+maxsat,greedy,2,failed_after_repair,no_progress,4,0010000300022000,3214142341422431

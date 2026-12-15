@@ -1,0 +1,24 @@
+\begin{thebibliography}{}
+
+\bibitem[Badreddine et~al. 2022]{badreddine2022}
+Badreddine et~al. (2022).
+\newblock Logic tensor networks.
+\newblock {\em AI}, 303.
+
+\bibitem[{ICOMP/UFAM} 2026]{enunciado}
+{ICOMP/UFAM} (2026).
+\newblock Trabalho 3 --- {R}aciocínio em {NeSy AI}: {S}udoku 4x4 com {LTN},
+  {LBM} e {MaxSAT}.
+\newblock Enunciado da disciplina (\texttt{ENUNCIADO.pdf}).
+
+\bibitem[LTNtorch sd]{ltntorch}
+LTNtorch (s.d.).
+\newblock {LTNtorch} 1.0.2: Logic tensor networks in {PyTorch}.
+\newblock \url{https://github.com/logictensornetworks/ltn}.
+
+\bibitem[Tran et~al. 2026]{tran2026}
+Tran, S., Mota, E., and {d'Avila Garcez}, A. (2026).
+\newblock Reasoning in neurosymbolic {AI}: Logical {B}oltzmann machines.
+\newblock Manuscrito indicado no enunciado.
+
+\end{thebibliography}

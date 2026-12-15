@@ -1,0 +1,5 @@
+execuções: 300, grades válidas geradas: 300, distintas: 184/288 (8s)
+esperado por grade sob uniformidade: 1.04; máx observado: 4
+chi² = 283.7 (287 g.l.), p (Monte Carlo) = 0.549
+valor da célula (1,1): {1: 76, 2: 77, 3: 78, 4: 69}
+[gravado] /home/claude/work/Trabalho3-Sudoku-NeSyAI/results/validate_lbm_generate.csv

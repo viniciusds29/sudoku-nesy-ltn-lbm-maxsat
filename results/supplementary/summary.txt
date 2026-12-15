@@ -1,0 +1,24 @@
+# Cálculos suplementares (gerados por scripts/supplementary_analysis.py)
+grades_validas: 288
+falhas_lbm_principal: 6
+falhas_lbm_todas_grade_valida: 1
+falhas_lbm_R1_a_R4_zero: 1
+falhas_lbm_so_R5: 1
+cells_diff_vs_solucao_min_max: (4, 13)
+cells_diff_vs_ltn_min_max: (4, 13)
+instancias_com_falha_lbm: ['H01', 'H02', 'H03', 'H04', 'H06']
+quase_solucoes_instancias_com_falha: (13, 23, 18.0)
+quase_solucoes_media_sem_falha: 5.4
+n_instancias_sem_falha: 25
+correlacao_pearson_quase_solucoes_x_falhas: 0.743
+U01_n_nucleos_minimais: 4
+U01_pistas_em_todos_os_nucleos: ['(1,1)']
+U05_solucoes_do_tabuleiro_original: 0
+U05_remocoes_unicas_que_tornam_satisfazivel: ['(4,4)=2']
+U05_solucoes_apos_relaxar_otimo: [3]
+U05_falhas_ltn_maxsat: 7
+U05_tabuleiros_finais_distintos_nas_falhas: 1
+pares_ambos_resolveram: 84
+pares_cells_diff_zero: 84
+pares_lbm_mais_rapido: 79
+razao_tempo_mediana_ltn_sobre_lbm: 4.1

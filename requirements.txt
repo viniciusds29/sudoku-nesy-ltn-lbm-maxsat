@@ -1,0 +1,10 @@
+# Execução. Versões de referência: Python 3.12.3, torch 2.15.0 (CPU),
+# LTNtorch 1.0.2, numpy 2.5.4, scipy 1.18.1, pandas 3.0.6.
+torch>=2.0
+# LTNtorch (importado como `ltn`). NÃO usar o pacote PyPI `ltn`: é o LTN em
+# TensorFlow e tem outra API. Versão fixada porque o código usa a API interna
+# de Variable/Predicate/Quantifier da série 1.0.x.
+LTNtorch==1.0.2
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0

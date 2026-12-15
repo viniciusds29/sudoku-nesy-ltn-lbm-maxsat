@@ -1,0 +1,325 @@
+{
+ "solved": true,
+ "status": "solved",
+ "board": [
+  [
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   4,
+   3,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   2,
+   1
+  ],
+  [
+   2,
+   1,
+   4,
+   3
+  ]
+ ],
+ "termination": {
+  "status": "solved",
+  "reason": "candidato reavaliado com 0 violações em R1–R5",
+  "original_clues_proven_inconsistent": false,
+  "note": "o status descreve por que o laço parou; só 'original_clues_proven_inconsistent' é afirmação sobre o Sudoku original, e vem de prova lógica, não do solver"
+ },
+ "original_diagnosis": {
+  "clues_consistent": true,
+  "core": [],
+  "core_minimal": false,
+  "method": null,
+  "explanation": "R1–R4 + pistas é satisfatível: não há conflito entre as pistas; falha do solver não é inconsistência."
+ },
+ "relaxed_board": [
+  [
+   0,
+   2,
+   0,
+   4
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   3,
+   0,
+   2,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "original_board": [
+  [
+   0,
+   2,
+   0,
+   4
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   3,
+   0,
+   2,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ]
+ ],
+ "n_viol": 0,
+ "n_repairs": 0,
+ "removed_clues": [],
+ "clues_total": 4,
+ "clues_preserved": 4,
+ "error": null,
+ "history": [
+  {
+   "iter": 0,
+   "solver": "ltn",
+   "heuristic": "degree",
+   "solver_seed": 0,
+   "board": [
+    [
+     0,
+     2,
+     0,
+     4
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "reset_cells": [],
+   "removed_clues": [],
+   "solver_time_s": 0.4422482830000263,
+   "solver_info": {
+    "iters": 60,
+    "converged": true,
+    "n_viol": 0,
+    "trace": [
+     {
+      "iter": 50,
+      "loss": 1.3533549308776855,
+      "sat": 0.39731794595718384,
+      "R1": 0.3970486521720886,
+      "R2": 0.39772677421569824,
+      "R3": 0.3972010016441345,
+      "R4": 0.39745455980300903,
+      "l_prefilled": 0.07506729662418365,
+      "n_viol": 12
+     },
+     {
+      "iter": 60,
+      "loss": 1.1579484939575195,
+      "sat": 0.39733415842056274,
+      "R1": 0.39689183235168457,
+      "R2": 0.3977712392807007,
+      "R3": 0.3972422480583191,
+      "R4": 0.3975907564163208,
+      "l_prefilled": 0.05552826449275017,
+      "n_viol": 0
+     }
+    ],
+    "solver_status": "converged",
+    "stop_reason": "solved"
+   },
+   "solver_result": {
+    "classification": "valid_solution",
+    "claimed_converged": true,
+    "solver_status": "converged",
+    "stop_reason": "solved",
+    "solver_n_viol": 0,
+    "reevaluated_n_viol": 0,
+    "claim_consistent": true
+   },
+   "x": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "candidate": [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     4,
+     3,
+     1,
+     2
+    ],
+    [
+     3,
+     4,
+     2,
+     1
+    ],
+    [
+     2,
+     1,
+     4,
+     3
+    ]
+   ],
+   "n_viol": 0,
+   "n_viol_before_repair": 0,
+   "n_hard": 0,
+   "n_soft": 0,
+   "violations_by_rule": {},
+   "violations": [],
+   "involved_cells": [],
+   "candidates": [],
+   "status": "solved",
+   "decision": {
+    "action": "stop",
+    "status": "solved",
+    "reason": "candidato reavaliado com 0 violações em R1–R5"
+   }
+  }
+ ],
+ "solver": "ltn",
+ "heuristic": "degree",
+ "seed": 0,
+ "time_s": 0.4428707669999312,
+ "csv_row": {
+  "suite": "main",
+  "instance_id": "M01",
+  "difficulty": "medium",
+  "method": "ltn+maxsat",
+  "heuristic": "degree",
+  "seed": 0,
+  "status": "solved",
+  "solved": 1,
+  "elapsed_time": 0.442929488000118,
+  "solver_time": 0.4422482830000263,
+  "overhead_time": 0.0006812050000917225,
+  "iterations": 60,
+  "iterations_last_attempt": 60,
+  "solver_attempts": 1,
+  "residual_violations": 0,
+  "viol_R1": 0,
+  "viol_R2": 0,
+  "viol_R3": 0,
+  "viol_R4": 0,
+  "viol_R5": 0,
+  "violations_vs_original_kb": 0,
+  "repairs": 0,
+  "heuristic_invoked": 0,
+  "clues_total": 4,
+  "clues_preserved": 4,
+  "clues_relaxed": 0,
+  "last_solver_classification": "valid_solution",
+  "repair_status": "solved",
+  "solver_stop_reason": "solved",
+  "eval_agree": 1,
+  "board": "0204000030200000",
+  "active_board": "0204000030200000",
+  "final_board": "1234431234212143",
+  "error": "",
+  "timestamp": "2026-12-14T20:56:09+00:00"
+ }
+}

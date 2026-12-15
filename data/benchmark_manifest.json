@@ -1,0 +1,55 @@
+{
+ "main": {
+  "file": "data/benchmark_main.csv",
+  "sha256": "0fcfeb166d72eed41fa16f9a044d310c04c90433e1729c14ea2dcef73c0963a0",
+  "seed": 20260412,
+  "target_clues": {
+   "easy": [
+    5,
+    6,
+    6,
+    7,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9
+   ],
+   "medium": [
+    4,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    7,
+    7,
+    8
+   ],
+   "hard": [
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ "unsat": {
+  "file": "data/benchmark_unsat.csv",
+  "sha256": "6e546f16768e00eefd4e4d1cd9b2d4232dc67e220f3c5e2bc5eb4d16cf556fa5",
+  "seed": 20260413
+ },
+ "difficulty_rule": {
+  "easy": "depth<=2",
+  "medium": "depth==3",
+  "hard": "depth>=4"
+ }
+}

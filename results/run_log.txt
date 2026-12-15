@@ -1,0 +1,1 @@
+2026-12-14T20:53:54+00:00 suite=all novas=936 tempo_s=2960.3 repair={'max_iter': 6, 'k_reset': 1, 'stall_patience': 2, 'time_limit_s': 600.0} argv=['run', '--suite', 'all', '--out-dir', 'results', '--resume']

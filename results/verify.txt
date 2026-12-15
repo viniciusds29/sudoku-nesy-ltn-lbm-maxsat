@@ -1,0 +1,31 @@
+[PASS] env.json presente
+[PASS] params.json presente
+[PASS] benchmark válido (30 principais + 12 insatisfatórias) []
+[PASS] hash do benchmark confere com o manifesto
+[PASS] raw_main: 720 linhas (esperado 720)
+[PASS] raw_main: sem execuções duplicadas
+[PASS] raw_main: sementes [0, 1, 2] == [0, 1, 2]
+[PASS] raw_main: campos obrigatórios sem nulos {}
+[PASS] raw_main: `solved` reproduzido a partir de final_board/active_board
+[PASS] raw_main: KB e checagem direta concordam em todas as execuções
+[PASS] raw_main: status=='solved' ⇔ solved==1
+[PASS] raw_main: solved ⇒ 0 violações
+[PASS] raw_main: pistas preservadas ≤ total
+[PASS] main: toda solução encontrada == solução de referência (solução única)
+[PASS] main: nenhum relaxamento (pistas consistentes) — heurísticas nunca invocadas
+[PASS] main: solved ⇒ todas as pistas preservadas
+[PASS] main: heurísticas dão o mesmo resultado quando não são invocadas (0 grupos divergentes)
+[PASS] main: 90 pares LTN×LBM (esperado 90)
+[PASS] raw_unsat: 216 linhas (esperado 216)
+[PASS] raw_unsat: sem execuções duplicadas
+[PASS] raw_unsat: sementes [0, 1, 2] == [0, 1, 2]
+[PASS] raw_unsat: campos obrigatórios sem nulos {}
+[PASS] raw_unsat: `solved` reproduzido a partir de final_board/active_board
+[PASS] raw_unsat: KB e checagem direta concordam em todas as execuções
+[PASS] raw_unsat: status=='solved' ⇔ solved==1
+[PASS] raw_unsat: solved ⇒ 0 violações
+[PASS] raw_unsat: pistas preservadas ≤ total
+[PASS] unsat: toda solução exigiu ≥ 1 pista relaxada
+[PASS] unsat: pistas preservadas ≤ ótimo possível (max_clues_keepable)
+
+RESULTADO: OK

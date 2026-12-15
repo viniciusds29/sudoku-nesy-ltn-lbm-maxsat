@@ -1,0 +1,13 @@
+Python 3.13.18  (referência: 3.12.3)
+  AVISO: o projeto foi validado em Python 3.12.x
+  OK     torch       2.15.0         (referência 2.15.0)
+  OK     LTNtorch    1.0.2          (referência 1.0.2)
+  OK     numpy       2.5.5          (referência 2.5.x)
+  OK     scipy       1.18.1         (referência 1.18.1)
+  OK     pandas      3.1.2          (referência 3.x)
+  OK     pytest      9.2.0          (referência 9.2.0)
+  OK     python-sat  1.9.dev27      (referência 1.9.dev27)
+  OK     `import ltn` é o LTNtorch (device=cpu, torch=2.15.0+cu132)
+  OK     pysat.solvers.Minisat22
+
+AMBIENTE OK

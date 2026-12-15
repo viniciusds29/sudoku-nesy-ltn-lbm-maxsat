@@ -1,0 +1,7 @@
+method,a,b,n_pairs_both_solved,a_fewer_repairs,ties_repairs,b_fewer_repairs,a_more_clues,ties_clues,b_more_clues
+lbm+maxsat,greedy,degree,36,0,36,0,0,36,0
+lbm+maxsat,greedy,random,36,10,26,0,10,26,0
+lbm+maxsat,degree,random,36,10,26,0,10,26,0
+ltn+maxsat,greedy,degree,33,0,33,0,0,33,0
+ltn+maxsat,greedy,random,33,5,26,2,6,26,1
+ltn+maxsat,degree,random,33,5,26,2,6,26,1

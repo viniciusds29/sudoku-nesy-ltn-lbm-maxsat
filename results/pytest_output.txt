@@ -1,0 +1,16 @@
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 76%]
+....................................................................     [100%]
+============================= slowest 10 durations =============================
+89.68s call     tests/test_maxsat_regression.py::test_ltn_real_nonconvergence_on_row3_does_not_strip_all_clues
+24.78s call     tests/test_ltn.py::test_solve_on_random_generated_puzzles
+18.89s call     tests/test_maxsat.py::test_ltn_integration[random]
+17.23s call     tests/test_maxsat.py::test_ltn_integration[greedy]
+17.04s call     tests/test_maxsat.py::test_ltn_integration[degree]
+5.83s call     tests/test_lbm.py::test_success_rate_on_satisfiable_samples
+4.65s call     tests/test_lbm.py::test_solve_independent_validation_of_a_found_solution
+4.17s call     tests/test_maxsat.py::test_lbm_integration[random]
+3.91s call     tests/test_experiments.py::test_ltn_row_when_torch_available
+3.28s call     tests/test_maxsat_regression.py::test_real_lbm_failure_on_satisfiable_board_does_not_relax[0-greedy]
+284 passed in 228.26s (0:03:48)

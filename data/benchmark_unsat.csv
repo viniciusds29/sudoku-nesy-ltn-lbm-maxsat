@@ -1,0 +1,13 @@
+instance_id,difficulty,board,n_clues,kind,n_solutions,max_clues_keepable,origin
+U01,unsat,2000201301020040,7,duplicate,0,6,"generated(seed=20260413, kind=duplicate)"
+U02,unsat,0002100040020210,6,duplicate,0,5,"generated(seed=20260413, kind=duplicate)"
+U03,unsat,0030000200433012,7,duplicate,0,6,"generated(seed=20260413, kind=duplicate)"
+U04,unsat,1000000300004023,5,duplicate,0,4,"generated(seed=20260413, kind=duplicate)"
+U05,unsat,0010000300022002,5,duplicate,0,4,"generated(seed=20260413, kind=duplicate)"
+U06,unsat,1200042110000002,7,duplicate,0,6,"generated(seed=20260413, kind=duplicate)"
+U07,unsat,0200000103022400,6,indirect,0,5,"generated(seed=20260413, kind=indirect)"
+U08,unsat,0400030200040021,6,indirect,0,5,"generated(seed=20260413, kind=indirect)"
+U09,unsat,4010210300401030,8,indirect,0,7,"generated(seed=20260413, kind=indirect)"
+U10,unsat,3410100200000100,6,indirect,0,5,"generated(seed=20260413, kind=indirect)"
+U11,unsat,0040000003200214,6,indirect,0,5,"generated(seed=20260413, kind=indirect)"
+U12,unsat,3020200001300341,8,indirect,0,6,"generated(seed=20260413, kind=indirect)"

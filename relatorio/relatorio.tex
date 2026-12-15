@@ -1,0 +1,143 @@
+\documentclass[12pt]{article}
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\IfFileExists{brazilian.ldf}{\usepackage[brazil]{babel}}{%
+  \AtBeginDocument{\renewcommand{\refname}{Referências}\renewcommand{\tablename}{Tabela}%
+  \hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=3em}}
+\sloppy
+% Ajusta o rótulo da referência sem data do LTNtorch, sem atribuir um ano não confirmado.
+\makeatletter\AtBeginDocument{\global\@namedef{b@ltntorch}{LTNtorch s.d.}}\makeatother
+
+\title{Raciocínio em IA Neurossimbólica: Sudoku 4$\times$4 com LTN, LBM e Reparo Inspirado em MaxSAT}
+
+\author{Ana S. B. Silva\inst{1}, Davi T. de Moraes\inst{1}, Gabriel J. L. dos Santos\inst{1},\\
+Sebastian L. Guedes\inst{1}, Vinicius O. de Souza\inst{1}}
+
+\address{Instituto de Computação (ICOMP) -- Universidade Federal do Amazonas (UFAM)\\
+Fundamentos de IA -- Trabalho 3}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This work represents 4$\times$4 Sudoku rules as a propositional knowledge base (KB) and compares three reasoning approaches over the same constraints: gradient-based inference with Logic Tensor Networks (LTN), sampling with a Logical Boltzmann Machine (LBM), and a MaxSAT-inspired repair procedure. The main benchmark comprises 30 uniquely solvable boards, evaluated with three random seeds; a supplementary benchmark contains 12 unsatisfiable instances. Across 936 runs, LTN solved 90/90 main-benchmark cases, while LBM solved 84/90. Whenever both methods succeeded, they returned the same solution. All failures are reported. We also discuss the repair procedure's limitations and its deviation from the repair flow specified in the assignment.
+\end{abstract}
+
+\begin{resumo}
+Este trabalho representa as regras do Sudoku 4$\times$4 em uma base de conhecimento (KB) proposicional e compara três abordagens de raciocínio sobre as mesmas restrições: inferência por gradiente com Logic Tensor Networks (LTN), amostragem com uma Logical Boltzmann Machine (LBM) e um procedimento de reparo inspirado em MaxSAT. O benchmark principal contém 30 tabuleiros com solução única, avaliados com três sementes aleatórias; o benchmark suplementar reúne 12 instâncias insatisfatíveis. Nas 936 execuções, o LTN resolveu 90/90 casos do benchmark principal, enquanto o LBM resolveu 84/90. Quando ambos obtiveram sucesso, produziram a mesma solução. Todas as falhas são apresentadas. Também discutimos as limitações do reparo e sua diferença em relação ao fluxo descrito no enunciado.
+\end{resumo}
+
+\section{Introdução}
+O Sudoku oferece um problema comum sobre o qual diferentes mecanismos de raciocínio podem ser comparados. Neste trabalho, as mesmas regras são representadas em uma base de conhecimento proposicional e utilizadas por três abordagens: otimização por gradiente, com LTN; amostragem de uma distribuição condicionada por restrições lógicas, com LBM; e reparo simbólico inspirado em MaxSAT \cite{enunciado}.
+
+A comparação considera não apenas a taxa de solução, mas também o tempo de execução, a estabilidade entre sementes e a natureza das falhas. O objetivo, portanto, não é declarar um método universalmente superior, e sim caracterizar seu comportamento nas instâncias avaliadas. Os resultados apresentados foram registrados nos arquivos experimentais do projeto e submetidos a verificações independentes. A análise detalhada encontra-se em \texttt{docs/ANALISE.md}.
+
+\section{Representação do problema e métodos}
+\textbf{Base de conhecimento.}
+Cada variável booleana $x[r,c,k]$ representa a afirmação de que a célula $(r,c)$ contém o valor $k$. Para o tabuleiro 4$\times$4, são necessárias 64 variáveis. A KB reúne quatro grupos de restrições: R1 exige exatamente um valor por célula; R2 impede a repetição de um valor na mesma linha; R3 impõe a mesma condição às colunas; e R4 faz o mesmo nos blocos 2$\times$2. Essas regras totalizam 448 cláusulas, distribuídas igualmente entre R1--R4. A regra R5 acrescenta uma cláusula unitária para cada pista fornecida na entrada.
+
+\textbf{Logic Tensor Networks (LTN).}
+As regras são traduzidas para fórmulas de lógica fuzzy e avaliadas por graus de verdade em $[0,1]$ \cite{badreddine2022,ltntorch}. Os parâmetros são ajustados por gradiente, usando Adam, para minimizar
+\[
+L = 1-\mathrm{SatAgg}(R1,R2,R3,R4)+\lambda L_{\mathrm{pistas}}.
+\]
+Após o treinamento, o valor de cada célula é extraído pelo maior grau de verdade entre as quatro possibilidades, isto é, por $\arg\max_k x[r,c,k]$. Como uma satisfatibilidade fuzzy elevada não garante, por si só, que a atribuição discreta satisfaça todas as restrições, cada resultado é submetido a uma verificação lógica.
+
+\textbf{Logical Boltzmann Machine (LBM).}
+Na LBM, cada cláusula $C_i$ contribui com uma penalidade $\varphi_i(x)$, e a energia lógica é definida por
+\[
+E(x)=\lambda\sum_i\varphi_i(x).
+\]
+Essa energia induz a distribuição $p(x)\propto\exp(-E(x))$ sobre as configurações binárias. A inferência utiliza recozimento simulado com aceitação de Metropolis-Hastings e propostas simétricas \cite{tran2026}. Assim, configurações que violam menos restrições recebem maior probabilidade. Nesta implementação, a energia contém apenas o termo lógico: não são utilizadas unidades ocultas nem pesos aprendidos. O método realiza amostragem guiada pelas restrições, em vez de construir uma solução por otimização de gradientes.
+
+\textbf{Reparo inspirado em MaxSAT.}
+O procedimento separa as regras estruturais R1--R4, tratadas como restrições rígidas, das pistas R5, que podem ser relaxadas. Quando um solver falha, a consistência das pistas é diagnosticada por DPLL e pela identificação de um núcleo mínimo de conflito. Se houver conflito comprovado, uma das pistas desse núcleo é escolhida para relaxamento pelas heurísticas \texttt{degree}, \texttt{random} ou \texttt{greedy}. Se as pistas forem consistentes, o procedimento não as remove: tenta novamente o solver com outra semente.
+
+Essa decisão preserva pistas que não apresentam conflito lógico, mas produz uma diferença importante em relação à Figura 1 do enunciado. O fluxo especificado na atividade identifica células envolvidas nas cláusulas violadas e seleciona pistas para reset sempre que a solução proposta apresenta violações. A implementação deste trabalho só realiza o reset quando encontra inconsistência entre as pistas. Essa diferença é considerada na interpretação dos resultados.
+
+\section{Metodologia experimental}
+O benchmark principal contém 30 instâncias com solução única, divididas em três níveis de dificuldade, com dez tabuleiros por nível. Um benchmark suplementar contém 12 instâncias insatisfatíveis, criado para avaliar o comportamento do reparo quando o relaxamento de pistas é necessário.
+
+Cada instância foi executada com três sementes aleatórias (0, 1 e 2). No benchmark principal, foram avaliadas as configurações LTN, LBM, LTN+MaxSAT e LBM+MaxSAT, incluindo as três heurísticas de reparo. O conjunto principal totaliza 720 execuções. O benchmark suplementar acrescenta 216 execuções, resultando em 936 registros.
+
+Uma execução é considerada bem-sucedida quando a atribuição final satisfaz R1--R5 da KB ativa e também passa pela verificação direta do tabuleiro. O campo \texttt{converged} do solver, isoladamente, não determina o sucesso. Todas as falhas foram mantidas nos resultados. Os benchmarks principal e suplementar são analisados separadamente, pois representam condições distintas. Além disso, os níveis de dificuldade são uma classificação adotada no projeto e estão associados também à quantidade de pistas, o que limita a interpretação causal do efeito da dificuldade.
+
+\section{Implementação e validação}
+O código do Sudoku 4$\times$4 está organizado em \texttt{sudoku/}, que reúne a KB, os solvers LTN e LBM, o diagnóstico de consistência, o reparo e os experimentos. A suíte registrada contém 284 testes. A bateria experimental foi executada em CPU, com Python 3.13.18, PyTorch 2.15.0 e NumPy 2.5.5, em aproximadamente 49 minutos.
+
+O comando de verificação do projeto registrou 29 itens \texttt{PASS} e nenhum \texttt{FAIL}. Esse resultado verifica a integridade dos artefatos e dos dados, mas não significa que todos os solvers tenham resolvido todas as instâncias. As falhas observadas são apresentadas neste relatório. Há cinco rastros reais de execução em \texttt{results/traces/}.
+
+Como atividade complementar, o diretório \texttt{sudoku\_9x9/} contém uma implementação separada, com base de conhecimento, verificador independente, solver exato, LBM, reparo e 39 testes. Essa extensão não inclui LTN 9$\times$9, e seus resultados não são misturados aos experimentos do Sudoku 4$\times$4.
+
+\section{Resultados experimentais}
+A Tabela~\ref{tab:geral} resume as taxas de solução e os tempos médios. No benchmark principal, o LTN resolveu as 90 execuções, enquanto o LBM resolveu 84. Com a camada de reparo, ambas as abordagens alcançaram 90/90. No benchmark suplementar, o LBM+MaxSAT resolveu as 108 execuções; o LTN+MaxSAT resolveu 101.
+
+\begin{table}[ht]\centering\footnotesize
+\begin{tabular}{llrrr}\hline
+Benchmark & Método & Resolvidas & Taxa & Tempo (s)\\\hline
+Principal & LTN & 90/90 & 100\% & 0,60\\
+Principal & LBM & 84/90 & 93,3\% & 0,26\\
+Principal & LTN+MaxSAT (por heur.) & 90/90 & 100\% & 0,59--0,60\\
+Principal & LBM+MaxSAT (por heur.) & 90/90 & 100\% & 0,31--0,32\\
+Suplementar & LTN+MaxSAT & 101/108 & 93,5\% & $\approx$23\\
+Suplementar & LBM+MaxSAT & 108/108 & 100\% & 1,3--1,6\\\hline
+\end{tabular}
+\caption{Taxas de solução e tempos médios nas 936 execuções.}
+\label{tab:geral}
+\end{table}
+
+No benchmark principal, o LBM sem reparo resolveu 30/30 instâncias fáceis, 30/30 médias e 24/30 difíceis. As demais configurações resolveram todas as instâncias. As três heurísticas apresentaram resultados idênticos nesse benchmark porque nenhuma pista foi relaxada: o número de reparos foi zero nas 720 execuções. Portanto, os dados do benchmark principal não permitem comparar o efeito das heurísticas.
+
+No benchmark suplementar, as heurísticas \texttt{degree} e \texttt{greedy} produziram resultados iguais entre si. Considerando apenas as execuções resolvidas, ambas preservaram, em média, aproximadamente 5,30 pistas no LTN e 5,31 no LBM, enquanto \texttt{random} preservou aproximadamente 5,03. A média de 5,19 anteriormente observada para o LTN incluía execuções malsucedidas e, por isso, não é diretamente comparável às médias calculadas apenas entre soluções obtidas. O conjunto suplementar é pequeno e inclui uma instância que concentra as falhas do LTN+MaxSAT; as diferenças devem ser interpretadas como evidência descritiva, não como superioridade estatística.
+
+\section{Comparação direta entre LTN e LBM}
+\textbf{Soluções obtidas.}
+Nos 84 pares instância-semente em que ambos os métodos resolveram o tabuleiro, as soluções foram idênticas: nenhuma célula apresentou diferença. Isso é compatível com o fato de as 30 instâncias principais terem solução única. Nas seis execuções em que o LBM falhou, sua atribuição final diferiu da solução de referência entre quatro e treze células. A Tabela~\ref{tab:cel} detalha essas diferenças; nas demais instâncias, o número de células diferentes foi zero.
+
+\begin{table}[t]\centering\footnotesize
+\begin{tabular}{lccc}\hline
+Instância (difícil) & semente 0 & semente 1 & semente 2\\\hline
+H01 & 0 & 0 & 13\\ H02 & 10 & 0 & 0\\ H03 & 0 & 10 & 4\\ H04 & 0 & 10 & 0\\ H06 & 7 & 0 & 0\\\hline
+\end{tabular}
+\caption{Número de células diferentes entre LBM e LTN nas instâncias com falha do LBM.}
+\label{tab:cel}
+\end{table}
+
+\textbf{Tempo de convergência.}
+O LBM foi mais rápido em 79 dos 84 pares resolvidos por ambos os métodos. A razão mediana entre os tempos do LTN e do LBM foi 4,1, e a razão média foi 6,7. O LTN foi mais rápido nos outros cinco pares, com diferenças pequenas. Os tempos médios aumentaram conforme o nível de dificuldade: para o LTN, foram 0,41 s, 0,62 s e 0,79 s; para o LBM, 0,16 s, 0,27 s e 0,36 s, respectivamente. Apesar da vantagem de tempo do LBM, suas falhas ocorreram apenas no nível difícil. Como a dificuldade também está associada à quantidade de pistas, não é possível atribuir esse comportamento exclusivamente ao nível. O número de iterações dos métodos não é diretamente comparável, pois o LTN realiza passos de gradiente, enquanto o LBM propõe transições por Metropolis-Hastings.
+
+\textbf{Estabilidade entre sementes.}
+O LTN resolveu 30/30 instâncias em cada semente e apresentou o mesmo resultado final entre sementes em todas elas. O LBM resolveu 28/30 instâncias por semente e apresentou variação no resultado final em cinco instâncias. O coeficiente de variação médio do tempo foi 0,14 para o LTN e 0,74 para o LBM. A variância média das violações residuais, calculada dentro de cada instância e depois agregada, foi nula para o LTN e 0,056 para o LBM. As variâncias e os coeficientes de variação usam o denominador $n-1$ nas estimativas amostrais. Com apenas três sementes, esses valores são descritivos e não constituem um teste de hipótese.
+
+\textbf{Qualidade e concordância.}
+Considerando os 90 pares instância-semente, ambos os métodos resolveram 84 casos; apenas o LTN resolveu seis; apenas o LBM não resolveu nenhum caso exclusivo; e ambos falharam em zero casos. Sempre que os dois métodos tiveram sucesso, suas soluções foram válidas e idênticas. As seis falhas do LBM ocorreram em instâncias classificadas como difíceis.
+
+\textbf{Padrão das falhas.}
+Nas seis falhas do LBM, R1--R4 foram satisfeitas. A única violação restante foi R5: o método produziu uma grade estruturalmente válida, porém incompatível com uma das pistas. Nas sete falhas do LTN+MaxSAT no benchmark suplementar, foram registradas violações de R2, R3 e R4, enquanto R1 e R5 não apresentaram violações. Essa comparação exige cautela: os resultados vêm de benchmarks diferentes e a decodificação do LTN sobrescreve as pistas fornecidas. Ainda assim, os registros indicam comportamentos distintos: nas falhas observadas, o LBM preservou as regras estruturais e contrariou uma pista; o LTN deixou violações distribuídas entre as restrições de linha, coluna e bloco.
+
+\section{Falhas observadas e comportamento do reparo}
+As 13 falhas registradas foram mantidas na análise. No benchmark principal, as seis falhas do LBM ocorreram em instâncias difíceis. O reparo recuperou os seis casos por meio de novas tentativas com outras sementes, sem relaxar pistas, elevando a taxa de solução de 84/90 para 90/90. Como o diagnóstico considerou as pistas consistentes, o mecanismo optou por reiniciar o solver em vez de remover uma pista. O tempo médio aumentou de 0,26 s para aproximadamente 0,31--0,32 s.
+
+As sete falhas do LTN+MaxSAT no benchmark suplementar ocorreram na instância U05. Após o relaxamento da pista $(4,4)$, o problema passou a admitir três soluções. Nas sete falhas registradas, o LTN terminou no mesmo candidato inválido nas três sementes para as heurísticas \texttt{degree} e \texttt{greedy}, e na semente 0 para \texttt{random}. Nas sementes 1 e 2, \texttt{random} resolveu a instância após relaxar duas pistas. A causa exata da dificuldade do LTN nessa instância não foi determinada.
+
+A implementação não realiza novos relaxamentos quando as pistas restantes são consideradas consistentes. Essa escolha evita remover pistas legítimas apenas porque um solver estocástico ou neural não convergiu, mas também explica a diferença em relação ao fluxo literal de reparo da Figura 1. Essa limitação deve ser considerada ao interpretar o desempenho do componente MaxSAT.
+
+Dois experimentos complementares ajudam a caracterizar a LBM, mas não fazem parte das 936 execuções oficiais. Em uma análise das instâncias principais, aquelas em que o LBM falhou apresentaram de 13 a 23 quase-soluções — grades que satisfazem R1--R4 e violam uma única pista —, com média 18,0, contra média 5,4 nas demais instâncias. A correlação observada foi $r=0,74$, um resultado descritivo que não estabelece causalidade. Em outro experimento, a LBM gerou 300 grades válidas a partir do tabuleiro vazio; 184 eram distintas. O teste qui-quadrado resultou em $\chi^2=283{,}7$ e $p=0{,}549$. Esse resultado indica diversidade nas amostras, mas não demonstra uniformidade exata da distribuição.
+
+\section{Limitações}
+Os resultados devem ser interpretados à luz de algumas limitações. Primeiro, o reparo não relaxou pistas em nenhuma das 720 execuções do benchmark principal; assim, as heurísticas não foram diferenciadas nesse conjunto. A comparação entre heurísticas depende do benchmark suplementar, composto por 12 instâncias sintéticas, e as heurísticas \texttt{degree} e \texttt{greedy} produziram os mesmos tabuleiros relaxados nos casos avaliados.
+
+Segundo, a análise utiliza três sementes por instância e não inclui testes estatísticos de hipótese. Os tempos dependem do ambiente de execução, e a dificuldade dos tabuleiros está associada à quantidade de pistas. Terceiro, a LBM implementada utiliza energia lógica sem unidades ocultas ou pesos aprendidos. Por fim, o mecanismo de reparo diverge do fluxo da Figura 1: em vez de resetar células envolvidas nas cláusulas violadas sempre que há uma solução inválida, ele só relaxa pistas quando o diagnóstico demonstra inconsistência entre elas. Os rastros apresentados são execuções reais; seus tempos podem diferir dos registros da bateria principal porque foram gerados em reexecuções.
+
+\section{Conclusão}
+Os experimentos mostram que LTN e LBM podem encontrar a mesma solução para as instâncias de Sudoku 4$\times$4 avaliadas, mas apresentam compromissos distintos. O LTN obteve maior estabilidade e resolveu todas as execuções do benchmark principal. O LBM foi mais rápido, mas falhou em seis execuções difíceis, nas quais produziu grades que respeitavam as regras estruturais e contrariavam uma pista.
+
+O reparo recuperou as falhas do LBM por reinicialização e resolveu a maior parte das instâncias suplementares. Entretanto, sua política de relaxamento é mais restritiva do que o fluxo apresentado na Figura 1 do enunciado. Essa diferença está documentada e constitui uma limitação de conformidade que deve ser considerada na avaliação do componente MaxSAT.
+
+Em conjunto, os resultados descrevem o comportamento dos métodos nesta coleção de instâncias. Eles não demonstram superioridade geral de uma abordagem, mas evidenciam como diferenciação, amostragem e reparo simbólico respondem de maneiras diferentes às mesmas restrições lógicas.
+
+\bibliographystyle{sbc}
+\bibliography{relatorio}
+\end{document}

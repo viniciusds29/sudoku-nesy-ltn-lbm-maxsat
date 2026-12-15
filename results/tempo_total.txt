@@ -1,0 +1,5 @@
+etapa 'setup' concluída em 7 s
+etapa 'test' concluída em 230 s
+etapa 'bench' concluída em 1 s
+etapa 'run' concluída em 2965 s
+etapa 'report' concluída em 23 s
