@@ -194,65 +194,130 @@ execuções; mais **216** no conjunto suplementar de 12 tabuleiros insatisfatór
 diferem), totalizando **936**. **Sucesso** = 0 violações de R1–R5 (da KB ativa) e checagem direta do tabuleiro; o `converged`
 do solver nunca decide, e nenhuma falha é descartada. Parâmetros e definições: [`docs/ANALISE.md`](docs/ANALISE.md), seção 2.
 
-## 10. Resumo dos resultados oficiais
+## 10. Resultados experimentais
 
-Bateria concluída: **936 de 936 execuções**, 0 pendentes. `python -m sudoku.experiments verify` terminou com
-`RESULTADO: OK` ([`results/verify.txt`](results/verify.txt)), o que atesta a integridade e a consistência dos
-dados, **não** que todas as execuções resolveram o tabuleiro: 13 não resolveram e foram preservadas.
+A avaliação experimental compreendeu 936 execuções, distribuídas entre o benchmark principal e um conjunto suplementar de instâncias insatisfatíveis. Todas as execuções foram concluídas e os resultados foram preservados, incluindo os casos em que os métodos não encontraram uma solução válida.
 
-**Benchmark principal** (30 instâncias × 3 sementes; os benchmarks principal e suplementar **não** são agregados):
+A verificação automatizada dos resultados foi concluída com `RESULTADO: OK`. Esse procedimento confirma a integridade e a consistência dos dados registrados, não implicando que todas as instâncias tenham sido resolvidas.
 
-| Método | Resolvidas / execuções | Taxa | Tempo médio (s) |
-|---|---|---|---|
-| LTN | 90 / 90 | 100% | 0,60 |
-| LBM | 84 / 90 | 93,3% | 0,26 |
-| LTN + MaxSAT (cada heurística) | 90 / 90 | 100% | 0,59–0,60 |
-| LBM + MaxSAT (cada heurística) | 90 / 90 | 100% | 0,31–0,32 |
+### 10.1. Benchmark principal
 
-Por nível de dificuldade (resolvidas / execuções; 10 instâncias × 3 sementes = 30 por célula):
+O benchmark principal contém 30 instâncias, distribuídas igualmente entre três níveis de dificuldade, avaliadas com três sementes aleatórias.
 
-| Método | Fáceis | Médias | Difíceis |
-|---|---|---|---|
+| Método | Soluções válidas | Taxa de sucesso | Tempo médio |
+|---|---:|---:|---:|
+| LTN | 90/90 | 100% | 0,60 s |
+| LBM | 84/90 | 93,3% | 0,26 s |
+| LTN + MaxSAT | 90/90 | 100% | 0,59–0,60 s |
+| LBM + MaxSAT | 90/90 | 100% | 0,31–0,32 s |
+
+A distribuição dos resultados por nível de dificuldade é apresentada a seguir.
+
+| Método | Fácil | Médio | Difícil |
+|---|---:|---:|---:|
 | LTN | 30/30 | 30/30 | 30/30 |
-| LBM | 30/30 | 30/30 | **24/30** |
+| LBM | 30/30 | 30/30 | 24/30 |
 | LTN + MaxSAT | 30/30 | 30/30 | 30/30 |
 | LBM + MaxSAT | 30/30 | 30/30 | 30/30 |
 
-**Benchmark suplementar insatisfatório** (12 instâncias × 3 sementes):
+Os resultados indicam maior taxa de sucesso do LTN em relação à LBM sem reparo, enquanto a LBM apresentou menor tempo médio de execução. A aplicação do mecanismo de reparo permitiu alcançar 100% de sucesso no benchmark principal para ambos os métodos.
 
-| Método | Resolvidas / execuções | Taxa |
-|---|---|---|
-| LTN + MaxSAT | 101 / 108 | 93,5% |
-| LBM + MaxSAT | 108 / 108 | 100% |
+### 10.2. Benchmark suplementar
 
-Pontos principais (detalhes e ressalvas em [`docs/ANALISE.md`](docs/ANALISE.md)):
+O conjunto suplementar contém 12 instâncias insatisfatíveis, avaliadas com três sementes, totalizando 108 execuções para cada configuração de método.
 
-* Quando LTN e LBM resolvem, chegam à **mesma solução** (84 de 84 pares, 0 células diferentes). O LTN foi mais
-  confiável e estável entre sementes; o LBM, mais rápido (79 de 84 pares; razão mediana de tempo LTN/LBM 4,1).
-* As 6 falhas do LBM sem reparo (todas em instâncias difíceis) são grades válidas que contradizem uma pista.
-* No principal as três heurísticas dão resultados **idênticos**, porque nenhuma pista é relaxada (o reparo age como
-  reinício com outra semente). Elas só diferem no suplementar: `degree` e `greedy` preservam mais pistas que `random`.
-* As 7 falhas de LTN + MaxSAT estão todas na instância U05 e não são corrigidas pelo reparo.
+| Método | Soluções válidas | Taxa de sucesso |
+|---|---:|---:|
+| LTN + MaxSAT | 101/108 | 93,5% |
+| LBM + MaxSAT | 108/108 | 100% |
 
-Limitações principais: no benchmark principal o reparo nunca relaxa pistas; com solução única, "solução idêntica?" só
-discrimina quando há falhas; a escala de dificuldade é uma proposta deste trabalho e está confundida com o nº de pistas;
-amostras pequenas (3 sementes), sem testes estatísticos; os resultados valem para o ambiente descrito na seção 5.
+Esse conjunto também permitiu observar diferenças entre as heurísticas de seleção de pistas. No benchmark principal, nenhuma pista foi relaxada, de modo que as três heurísticas produziram resultados idênticos. As diferenças de comportamento foram observadas no conjunto suplementar, no qual `degree` e `greedy` apresentaram maior preservação de pistas em comparação com `random`.
 
-### Rastros de resolução
+### 10.3. Comparação entre LTN e LBM
 
-Três rastros completos estão reproduzidos em [`docs/ANALISE.md`](docs/ANALISE.md), seção 4 (`U01` com LTN e com LBM, e `H02` com LBM),
-a partir de [`results/traces/`](results/traces/). São **reexecuções reais** geradas pelo comando `traces --auto`: reproduzem o resultado
-da bateria, mas com tempos diferentes.
+Nas 84 instâncias-semente em que ambos os métodos encontraram soluções válidas, os tabuleiros resultantes foram idênticos, sem diferenças entre células. A LBM apresentou menor tempo de execução em 79 desses 84 pares, com razão mediana entre os tempos de execução de aproximadamente 4,1 em favor da LBM.
 
-## 11. Análise completa
+As seis falhas da LBM sem reparo ocorreram em instâncias classificadas como difíceis. Nesses casos, as atribuições satisfaziam as restrições estruturais R1–R4, mas violavam uma ou mais pistas de entrada, representadas por R5.
 
-[`docs/ANALISE.md`](docs/ANALISE.md) — metodologia, protocolo, resultados, comparação LTN × LBM (seção 3.1, com as cinco perguntas
-do enunciado), heurísticas, discussão das falhas, rastros e limitações. Documentos de apoio:
-[`docs/MAXSAT.md`](docs/MAXSAT.md), [`docs/LBM.md`](docs/LBM.md).
+No caso do LTN com reparo, as sete falhas do benchmark suplementar concentraram-se na instância U05. Esses resultados evidenciam que a aplicação do mecanismo de reparo não garante, por si só, a convergência de todos os métodos em todas as instâncias.
 
-## 12. Itens opcionais (bônus)
+Os resultados completos, incluindo métricas por instância, sementes, configurações e falhas, estão disponíveis no diretório [`results/`](results/).
 
-* **Relatório SBC:** [`relatorio.pdf`](relatorio.pdf) (4 páginas; limite de 6), formatado com o estilo oficial da SBC, baseado nos resultados oficiais e em [`docs/ANALISE.md`](docs/ANALISE.md). Fonte e instruções de compilação em [`relatorio/`](relatorio/LEIAME.md).
-* **Sudoku 9×9:** [`sudoku_9x9/`](sudoku_9x9/README.md), extensão separada do sistema 4×4 (KB, verificação independente, solver exato,
-  LBM por recozimento simulado, reparo de pistas com as três heurísticas e testes). **Não há versão LTN do 9×9.** Seus resultados
-  não se misturam aos das tabelas acima.
+### 10.4. Rastros de resolução
+
+Foram documentados rastros completos de resolução para três casos representativos, contemplando execuções com LTN e LBM e o comportamento do mecanismo de reparo. Os rastros apresentam os estados intermediários, as violações identificadas e os resultados obtidos.
+
+A documentação correspondente encontra-se na seção 4 de [`docs/ANALISE.md`](docs/ANALISE.md), com os registros de execução disponíveis em [`results/traces/`](results/traces/).
+
+### 10.5. Limitações experimentais
+
+Os resultados devem ser interpretados considerando as seguintes limitações:
+
+- O benchmark principal utiliza 30 instâncias de Sudoku 4×4, restringindo a generalização dos resultados para problemas de maior dimensão.
+- A avaliação de estabilidade utiliza três sementes aleatórias por instância, número limitado para inferências estatísticas mais abrangentes.
+- A classificação de dificuldade adotada é uma definição operacional deste trabalho e está associada à quantidade de pistas fornecidas.
+- Como nenhuma pista foi relaxada no benchmark principal, a comparação entre as heurísticas de reparo depende do conjunto suplementar.
+- A implementação do mecanismo de reparo utiliza diagnóstico de inconsistência lógica para selecionar pistas a relaxar, diferindo do procedimento de reset de células descrito na Figura 1 do enunciado.
+- A causa específica das falhas observadas na instância U05 não foi determinada.
+
+Essas limitações delimitam o alcance das conclusões e indicam possibilidades de investigação futura, especialmente quanto à ampliação dos benchmarks, à análise estatística e à comparação entre diferentes estratégias de reparo.
+
+## 11. Documentação técnica e reprodutibilidade
+
+A documentação complementar apresenta os fundamentos teóricos, as decisões de implementação e os procedimentos utilizados na avaliação experimental.
+
+| Documento | Conteúdo |
+|---|---|
+| [`docs/ANALISE.md`](docs/ANALISE.md) | Metodologia, protocolo experimental, resultados, comparação LTN × LBM, análise das heurísticas, rastros e limitações. |
+| [`docs/MAXSAT.md`](docs/MAXSAT.md) | Formulação e funcionamento do mecanismo de reparo e das heurísticas de seleção. |
+| [`docs/LBM.md`](docs/LBM.md) | Formulação da energia lógica, distribuição de probabilidade e procedimento de amostragem. |
+| [`relatorio.pdf`](relatorio.pdf) | Relatório acadêmico elaborado conforme o modelo SBC. |
+| [`results/env.json`](results/env.json) | Informações sobre o ambiente computacional utilizado. |
+| [`results/params.json`](results/params.json) | Parâmetros empregados nas execuções experimentais. |
+| [`results/verify.txt`](results/verify.txt) | Registro da verificação de integridade e consistência dos resultados. |
+
+Os scripts de execução, validação e análise estão disponíveis em [`scripts/`](scripts/). As instruções para instalação, execução dos testes e reprodução dos experimentos encontram-se nas seções anteriores deste README.
+
+## 12. Extensões e materiais complementares
+
+### 12.1. Extensão para Sudoku 9×9
+
+Como extensão do projeto, foi desenvolvida uma implementação independente para Sudoku 9×9, disponível em [`sudoku_9x9/`](sudoku_9x9/).
+
+A extensão contempla:
+
+- Representação da base de conhecimento e das restrições do Sudoku 9×9.
+- Verificação independente da validade das soluções.
+- Solucionador exato.
+- Implementação de LBM baseada em recozimento simulado.
+- Mecanismo de reparo de pistas com as heurísticas `degree`, `random` e `greedy`.
+- Interface de linha de comando e testes automatizados.
+
+A extensão não contempla uma implementação LTN para Sudoku 9×9. Seus experimentos e resultados são independentes do benchmark principal de Sudoku 4×4 e não foram incorporados às métricas comparativas apresentadas neste README.
+
+### 12.2. Relatório acadêmico
+
+O relatório [`relatorio.pdf`](relatorio.pdf) apresenta uma síntese do desenvolvimento e da avaliação do projeto, seguindo o modelo de formatação da Sociedade Brasileira de Computação (SBC). O documento possui quatro páginas, respeitando o limite estabelecido no enunciado.
+
+Os arquivos-fonte e as instruções de compilação estão disponíveis no diretório [`relatorio/`](relatorio/).
+
+## 13. Uso de ferramentas de inteligência artificial
+
+Durante o desenvolvimento deste trabalho, foram utilizadas ferramentas de inteligência artificial generativa como recursos auxiliares em atividades de apoio técnico e documental.
+
+Sua utilização compreendeu, principalmente:
+
+- **Revisão textual:** apoio à correção gramatical, clareza, coesão e adequação da linguagem acadêmica dos documentos.
+- **Formatação acadêmica:** auxílio na organização e adequação do relatório às normas e ao modelo de publicação da Sociedade Brasileira de Computação (SBC), incluindo ajustes no código LaTeX.
+- **Documentação técnica:** apoio à organização do README, à descrição dos módulos, à elaboração de instruções de instalação e execução e à apresentação dos resultados experimentais.
+- **Apoio à programação:** auxílio na interpretação de mensagens de erro, investigação de problemas e discussão de possíveis correções durante o desenvolvimento.
+- **Organização e revisão do projeto:** auxílio na estruturação das etapas de desenvolvimento, na elaboração de procedimentos de verificação e na identificação de inconsistências documentais.
+
+As ferramentas de IA foram utilizadas como apoio ao processo de desenvolvimento, sem substituir a análise crítica e a validação dos resultados pela equipe. Os integrantes permanecem responsáveis pelo conteúdo entregue, pelas decisões de implementação, pela interpretação dos resultados e pela veracidade das informações apresentadas.
+---
+
+**Instituto de Computação — Universidade Federal do Amazonas (ICOMP/UFAM)**
+
+Disciplina: Fundamentos de Inteligência Artificial  
+Professor: Edjard Mota
+
