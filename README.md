@@ -314,10 +314,10 @@ Sua utilização compreendeu, principalmente:
 - **Organização e revisão do projeto:** auxílio na estruturação das etapas de desenvolvimento, na elaboração de procedimentos de verificação e na identificação de inconsistências documentais.
 
 As ferramentas de IA foram utilizadas como apoio ao processo de desenvolvimento, sem substituir a análise crítica e a validação dos resultados pela equipe. Os integrantes permanecem responsáveis pelo conteúdo entregue, pelas decisões de implementação, pela interpretação dos resultados e pela veracidade das informações apresentadas.
+
 ---
 
 **Instituto de Computação — Universidade Federal do Amazonas (ICOMP/UFAM)**
 
 Disciplina: Fundamentos de Inteligência Artificial  
 Professor: Edjard Mota
-
