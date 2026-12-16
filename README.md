@@ -2,7 +2,6 @@
 
 **Disciplina:** Fundamentos de IA — ICOMP/UFAM · **Professor:** Edjard Mota
 **Equipe:** Ana S. B. Silva · Davi T. de Moraes · Gabriel J. L. dos Santos · Sebastian L. Guedes · Vinicius O. de Souza
-**Enunciado:** [`ENUNCIADO.pdf`](ENUNCIADO.pdf)
 **Análise completa:** [`docs/ANALISE.md`](docs/ANALISE.md) · **Relatório (SBC):** [`relatorio.pdf`](relatorio.pdf) · **Extensão 9×9 (bônus):** [`sudoku_9x9/`](sudoku_9x9/README.md)
 
 ---
